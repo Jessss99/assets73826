@@ -25,6 +25,22 @@
   margin: 0;
 }
 .mca-input-num { flex: none; width: 72px; }
+
+/* 받침 상자 — 실리태번 <html> transform(높이 0) 대응.
+   안의 요소들은 fixed 대신 이 상자 기준 absolute로 배치한다. */
+#mca-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99980;
+  pointer-events: none;
+  /* 변수 상속 차단용으로 색 변수는 자식에서 다시 지정됨 */
+}
+#mca-root:empty { display: none; }
+#mca-root > * { position: absolute !important; pointer-events: auto; }
 /* 확장 설정 칸 (Extensions 패널) */
 #mca-st-settings .inline-drawer-content small { opacity: 0.7; }
 #mca-st-settings .menu_button { width: auto; }

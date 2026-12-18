@@ -6,7 +6,7 @@
     "js": "index.js",
     "css": "style.css",
     "author": "Hailey",
-    "version": "2.0.0-st.1",
+    "version": "2.0.0-st.2",
     "homePage": "",
     "auto_update": true,
     "generate_interceptor": "characterAssetsInterceptor"

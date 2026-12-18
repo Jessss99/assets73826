@@ -58,6 +58,19 @@
   }
   var stGenerating = false;
 
+  /* 실리태번은 폰에서 <html>에 transform을 걸고 높이를 0으로 둔다.
+     그러면 position:fixed 요소가 높이 0 상자를 기준으로 잡혀 화면 밖으로 밀려나므로,
+     화면 크기를 직접 지정한 받침 상자(#mca-root) 안에 띄운다. */
+  function uiRoot() {
+    var r = document.getElementById("mca-root");
+    if (!r) {
+      r = document.createElement("div");
+      r.id = "mca-root";
+      document.body.appendChild(r);
+    }
+    return r;
+  }
+
   /* ═══════════════════ 상수 ═══════════════════ */
   var OWNER_PREFIX = "ca--";
   var PERSONA_OWNER = "ca--persona-shared";
@@ -300,7 +313,7 @@
 
   function toast(msg, kind) {
     var t = el("div", "mca-toast" + (kind === "err" ? " mca-toast-err" : ""), msg);
-    document.body.appendChild(t);
+    uiRoot().appendChild(t);
     setTimeout(function () { t.classList.add("mca-show"); }, 10);
     setTimeout(function () {
       t.classList.remove("mca-show");
@@ -1342,12 +1355,12 @@
     var overlay = el("div");
     overlay.id = "mca-overlay";
     overlay.addEventListener("click", closePanel);
-    document.body.appendChild(overlay);
+    uiRoot().appendChild(overlay);
 
     var panel = el("div");
     panel.id = "mca-panel";
     panel.addEventListener("click", function (e) { e.stopPropagation(); });
-    document.body.appendChild(panel);
+    uiRoot().appendChild(panel);
 
     fetchChatInfo(true).then(function (info) {
       if (info && info.characterIds.length > 0) {
@@ -2545,7 +2558,7 @@
 
     var grid = el("div", "mca-gallery-grid mca-gsize-" + galleryState.size);
     inner.appendChild(grid);
-    document.body.appendChild(modal);
+    uiRoot().appendChild(modal);
 
     var assets = [];
     function draw() {
@@ -2645,7 +2658,7 @@
       lb.remove();
     }
     document.addEventListener("keydown", onKey);
-    document.body.appendChild(lb);
+    uiRoot().appendChild(lb);
   }
 
   /* ── 이름 정돈 (Smart Rename) ── */
@@ -2750,7 +2763,7 @@
     btnRow.appendChild(cancelBtn);
     inner.appendChild(btnRow);
 
-    document.body.appendChild(modal);
+    uiRoot().appendChild(modal);
     listAssets(owner).then(function (list) {
       assets = list;
       drawPreview();
